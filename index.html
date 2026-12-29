@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ten tasty gluten-free meal ideas with simple recipes and notes on what makes each dish nourishing.">
+  <title>Good Things, Gluten-Free</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #24342b;
+      --muted: #637368;
+      --green: #315d42;
+      --green-dark: #244633;
+      --cream: #fbf8ef;
+      --card: #fffefa;
+      --line: #e5e8dc;
+      --orange: #e29b52;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    .hero {
+      padding: 4.5rem 1.25rem 4rem;
+      background:
+        radial-gradient(ellipse at 85% 5%, #f6d8a6 0, transparent 24rem),
+        linear-gradient(135deg, #e7efdf, #f8f1df 72%);
+    }
+
+    .hero-inner, main, footer {
+      width: min(100% - 2rem, 1100px);
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 .75rem;
+      color: var(--green);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 720px;
+      margin-bottom: 1rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.7rem, 7vw, 5.5rem);
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: .98;
+    }
+
+    .hero-copy {
+      max-width: 590px;
+      margin-bottom: 1.5rem;
+      color: #4d5d50;
+      font-size: 1.1rem;
+    }
+
+    .hero-note {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .55rem .85rem;
+      border: 1px solid #cbd8c6;
+      border-radius: 999px;
+      background: #ffffffa8;
+      color: var(--green-dark);
+      font-size: .88rem;
+      font-weight: 650;
+    }
+
+    main { padding-block: 3.5rem; }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      margin-bottom: .35rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 500;
+      letter-spacing: -.035em;
+    }
+
+    .section-intro { margin-bottom: 0; color: var(--muted); }
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .recipe-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: 0 8px 25px #34452d0b;
+    }
+
+    .card-top { padding: 1.35rem 1.4rem .8rem; }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      margin-bottom: .8rem;
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .dish-icon { font-size: 1.5rem; letter-spacing: 0; }
+
+    h3 {
+      margin-bottom: .45rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.55rem;
+      font-weight: 500;
+      letter-spacing: -.02em;
+      line-height: 1.2;
+    }
+
+    .summary { min-height: 3.2em; margin-bottom: .85rem; color: var(--muted); }
+
+    .recipe-button {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .65rem .95rem;
+      border: 0;
+      border-radius: 999px;
+      background: var(--green);
+      color: white;
+      cursor: pointer;
+      font: inherit;
+      font-size: .92rem;
+      font-weight: 700;
+      transition: background .15s ease, transform .15s ease;
+    }
+
+    .recipe-button:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .recipe-button:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+    .recipe-details {
+      padding: .25rem 1.4rem 1.4rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .recipe-details h4 {
+      margin: 1rem 0 .4rem;
+      color: var(--green-dark);
+      font-size: .9rem;
+    }
+
+    .recipe-details ul, .recipe-details ol {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: #4e5c51;
+      font-size: .92rem;
+    }
+
+    .recipe-details li + li { margin-top: .35rem; }
+
+    .nourish-note {
+      margin: 1rem 0 0;
+      padding: .75rem .85rem;
+      border-left: 3px solid var(--orange);
+      border-radius: 0 9px 9px 0;
+      background: #fbf4e7;
+      color: #4e5c51;
+      font-size: .9rem;
+    }
+
+    .disclaimer {
+      margin-top: 2rem;
+      padding: 1rem 1.15rem;
+      border: 1px solid #e8ddc5;
+      border-radius: 14px;
+      background: #f8f1e3;
+      color: #596456;
+      font-size: .9rem;
+    }
+
+    footer {
+      padding-block: 1.5rem 2.5rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    @media (max-width: 680px) {
+      .hero { padding-block: 3.5rem 3rem; }
+      .recipe-grid { grid-template-columns: 1fr; }
+      .summary { min-height: 0; }
+      .section-heading { align-items: start; flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Simple food, happy plates</p>
+      <h1>Good things,<br>gluten-free.</h1>
+      <p class="hero-copy">Ten colorful, satisfying dishes to make gluten-free cooking feel easy. Tap any recipe to see what goes in it and how to make it.</p>
+      <span class="hero-note"><span aria-hidden="true">🌿</span> Made for curious home cooks</span>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="recipes-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">A little inspiration</p>
+          <h2 id="recipes-title">10 dishes to try</h2>
+          <p class="section-intro">Every recipe serves about 2–4 people. Select a card for ingredients and steps.</p>
+        </div>
+      </div>
+      <div class="recipe-grid" id="recipe-grid"></div>
+    </section>
+
+    <aside class="disclaimer">
+      <strong>A gluten-free note:</strong> Ingredients and product labels can change. If you need to avoid gluten for celiac disease or another medical reason, check every packaged ingredient for a gluten-free label and avoid cross-contact in the kitchen. Gluten-free does not automatically mean healthier; these are simply varied meal ideas.
+    </aside>
+  </main>
+
+  <footer>Cook well, eat happily. This site shares general food information, not medical or nutrition advice.</footer>
+
+  <script>
+    const recipes = [
+      {
+        name: "Shakshuka",
+        icon: "🍅",
+        time: "30 min",
+        category: "Brunch",
+        summary: "Eggs gently cooked in a warmly spiced tomato and pepper sauce.",
+        nourishing: "Eggs provide protein, while tomatoes and peppers add color and vegetables to the meal.",
+        ingredients: ["4 eggs", "1 can (14 oz / 400 g) chopped tomatoes", "1 red bell pepper, diced", "1 small onion, diced", "1 tsp paprika, ½ tsp cumin, olive oil, salt and pepper"],
+        steps: ["Soften the onion and pepper in a little olive oil in a covered skillet, about 8 minutes.", "Stir in paprika, cumin and tomatoes. Simmer for 10 minutes; season to taste.", "Make four small wells, add the eggs, cover and cook until the whites are set, about 5–8 minutes."]
+      },
+      {
+        name: "Quinoa crunch bowl",
+        icon: "🥑",
+        time: "25 min",
+        category: "Lunch",
+        summary: "Fluffy quinoa with black beans, avocado, corn and a bright lime dressing.",
+        nourishing: "Quinoa and beans offer plant-based protein and fiber; avocado adds a creamy texture.",
+        ingredients: ["1 cup dry quinoa, rinsed", "1 can black beans, drained and rinsed", "1 cup corn", "1 avocado, diced", "1 lime, juiced; 1 tbsp olive oil; cilantro if you like"],
+        steps: ["Cook quinoa according to the package directions, then fluff with a fork.", "Warm the corn and black beans in a pan or microwave.", "Divide quinoa into bowls. Add beans, corn and avocado; finish with lime juice, olive oil and cilantro."]
+      },
+      {
+        name: "Lemon herb salmon",
+        icon: "🐟",
+        time: "25 min",
+        category: "Dinner",
+        summary: "Oven-baked salmon with lemon, herbs and a side of green vegetables.",
+        nourishing: "Salmon is a source of protein and omega-3 fats; broccoli brings a serving of vegetables.",
+        ingredients: ["2 salmon fillets", "1 lemon, sliced", "1 tbsp olive oil", "1 tsp dried dill or parsley", "2 cups broccoli florets, salt and pepper"],
+        steps: ["Heat oven to 400°F (200°C). Put salmon and broccoli on a lined baking tray.", "Drizzle with olive oil, add herbs, lemon, salt and pepper.", "Bake for 12–15 minutes, until salmon flakes easily and is cooked to your preference."]
+      },
+      {
+        name: "Chickpea coconut curry",
+        icon: "🥥",
+        time: "30 min",
+        category: "Dinner",
+        summary: "A cozy coconut and tomato curry with chickpeas, spinach and rice.",
+        nourishing: "Chickpeas provide plant protein and fiber, and spinach adds leafy greens.",
+        ingredients: ["1 can chickpeas, drained and rinsed", "1 can coconut milk", "1 can chopped tomatoes", "2 cups spinach", "1 tbsp curry powder; cooked rice to serve"],
+        steps: ["Add chickpeas, coconut milk, tomatoes and curry powder to a saucepan.", "Bring to a gentle simmer and cook for 15–20 minutes, stirring occasionally.", "Stir in spinach until wilted. Serve with rice."]
+      },
+      {
+        name: "Garden veggie omelet",
+        icon: "🍳",
+        time: "15 min",
+        category: "Breakfast",
+        summary: "A quick, fluffy omelet filled with mushrooms, spinach and cheese.",
+        nourishing: "Eggs and cheese add protein, and the vegetable filling makes breakfast more colorful.",
+        ingredients: ["4 eggs", "1 cup sliced mushrooms", "1 cup baby spinach", "¼ cup grated cheddar", "1 tsp olive oil, salt and pepper"],
+        steps: ["Cook mushrooms in olive oil in a nonstick pan until tender; add spinach to wilt.", "Beat eggs with a pinch of salt and pepper. Pour into the pan and cook over medium-low heat.", "When nearly set, add cheese and vegetables to one half. Fold over and cook until done."]
+      },
+      {
+        name: "Black bean corn tacos",
+        icon: "🌮",
+        time: "20 min",
+        category: "Dinner",
+        summary: "A fresh, budget-friendly taco night with beans, corn and crunchy toppings.",
+        nourishing: "Black beans bring fiber and plant protein. Add cabbage or salsa for extra vegetables.",
+        ingredients: ["1 can black beans, drained and rinsed", "1 cup corn", "8 corn tortillas labeled gluten-free", "1 lime", "Shredded cabbage, salsa and avocado to serve"],
+        steps: ["Warm beans and corn together in a pan with a splash of water and a pinch of cumin.", "Heat tortillas according to the package directions.", "Fill tortillas with the bean mixture and top with cabbage, salsa, avocado and lime."]
+      },
+      {
+        name: "Red lentil soup",
+        icon: "🥣",
+        time: "35 min",
+        category: "Lunch",
+        summary: "A comforting one-pot soup with red lentils, carrots and gentle spices.",
+        nourishing: "Lentils are a source of plant protein and fiber, making this soup hearty and filling.",
+        ingredients: ["1 cup red lentils, rinsed", "1 carrot, diced", "1 small onion, diced", "5 cups gluten-free vegetable broth", "1 tsp cumin; ½ tsp turmeric; lemon to serve"],
+        steps: ["Soften onion and carrot in a large pot with a little oil, about 5 minutes.", "Stir in lentils, cumin, turmeric and broth. Bring to a boil.", "Lower heat and simmer for 20–25 minutes, until lentils are soft. Add lemon before serving."]
+      },
+      {
+        name: "Loaded baked potato",
+        icon: "🥔",
+        time: "55 min",
+        category: "Lunch",
+        summary: "A crisp-skinned potato topped with yogurt, broccoli and sharp cheddar.",
+        nourishing: "Potatoes provide energy and potassium; broccoli and yogurt make satisfying toppings.",
+        ingredients: ["2 large baking potatoes, scrubbed", "1 cup broccoli florets", "½ cup plain Greek yogurt", "¼ cup grated cheddar", "Olive oil, salt and pepper"],
+        steps: ["Heat oven to 425°F (220°C). Rub potatoes lightly with oil and salt; bake 45–55 minutes until tender.", "Steam or microwave broccoli until just tender.", "Split potatoes and top with yogurt, broccoli, cheddar and black pepper."]
+      },
+      {
+        name: "Rice noodle stir-fry",
+        icon: "🥢",
+        time: "25 min",
+        category: "Dinner",
+        summary: "Fast rice noodles tossed with crisp vegetables and a tangy tamari sauce.",
+        nourishing: "A flexible way to add several vegetables; tofu or egg can make it more filling.",
+        ingredients: ["6 oz (170 g) rice noodles", "3 cups sliced mixed vegetables", "2 tbsp gluten-free tamari", "1 tbsp lime juice", "1 tbsp oil; optional tofu or egg"],
+        steps: ["Prepare noodles according to the package directions; drain and set aside.", "Stir-fry vegetables in oil until crisp-tender. Cook tofu or egg too, if using.", "Add noodles, tamari and lime juice. Toss together and serve hot."]
+      },
+      {
+        name: "Flourless chocolate cake",
+        icon: "🍫",
+        time: "45 min",
+        category: "Dessert",
+        summary: "A rich, fudgy chocolate treat made without wheat flour.",
+        nourishing: "A little dessert can be part of an enjoyable meal; this recipe is naturally flourless.",
+        ingredients: ["7 oz (200 g) dark chocolate labeled gluten-free", "½ cup (115 g) butter", "¾ cup (150 g) sugar", "3 eggs", "¼ cup (25 g) cocoa powder labeled gluten-free"],
+        steps: ["Heat oven to 350°F (175°C). Grease and line an 8-inch (20 cm) round cake pan.", "Melt chocolate and butter together gently; cool slightly. Whisk in sugar, eggs and cocoa.", "Pour into the pan and bake 25–30 minutes, until the center is just set. Cool before slicing."]
+      }
+    ];
+
+    const grid = document.querySelector("#recipe-grid");
+
+    recipes.forEach((recipe, index) => {
+      const card = document.createElement("article");
+      card.className = "recipe-card";
+
+      const titleId = `recipe-title-${index}`;
+      const detailsId = `recipe-details-${index}`;
+      const ingredients = recipe.ingredients.map((item) => `<li>${item}</li>`).join("");
+      const steps = recipe.steps.map((step) => `<li>${step}</li>`).join("");
+
+      card.innerHTML = `
+        <div class="card-top">
+          <div class="card-meta"><span>${recipe.category} · ${recipe.time}</span><span class="dish-icon" aria-hidden="true">${recipe.icon}</span></div>
+          <h3 id="${titleId}">${recipe.name}</h3>
+          <p class="summary">${recipe.summary}</p>
+          <button class="recipe-button" type="button" aria-expanded="false" aria-controls="${detailsId}">
+            <span>View recipe</span><span aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <div class="recipe-details" id="${detailsId}" aria-labelledby="${titleId}" hidden>
+          <p class="nourish-note"><strong>Why it’s a nice choice:</strong> ${recipe.nourishing}</p>
+          <h4>Ingredients</h4>
+          <ul>${ingredients}</ul>
+          <h4>How to make it</h4>
+          <ol>${steps}</ol>
+        </div>
+      `;
+
+      const button = card.querySelector("button");
+      const details = card.querySelector(".recipe-details");
+      button.addEventListener("click", () => {
+        const isExpanded = button.getAttribute("aria-expanded") === "true";
+        button.setAttribute("aria-expanded", String(!isExpanded));
+        details.hidden = isExpanded;
+        button.querySelector("span").textContent = isExpanded ? "View recipe" : "Hide recipe";
+        button.querySelector("span[aria-hidden='true']").textContent = isExpanded ? "↗" : "↙";
+      });
+
+      grid.append(card);
+    });
+  </script>
+</body>
+</html>
