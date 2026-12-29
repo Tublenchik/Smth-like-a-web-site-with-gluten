@@ -68,6 +68,10 @@
     .result-card h4 { margin: .85rem 0 .3rem; color: var(--green-dark); font-size: .92rem; }
     .result-card ul, .result-card ol { margin: 0; padding-left: 1.25rem; color: #4e5c51; }
     .result-card li + li { margin-top: .25rem; }
+    .result-actions { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; margin-top: .8rem; }
+    .result-actions a { color: var(--green-dark); font-weight: 750; }
+    .result-actions button { padding: .55rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: #f5f5ee; color: var(--green-dark); cursor: pointer; font: inherit; font-weight: 700; }
+    .result-actions button[aria-pressed="true"] { border-color: #e5a2a2; background: #fff0ed; color: #a33c35; }
     .empty { padding: 1rem; border-radius: 12px; background: #f5f5ee; color: var(--muted); }
     footer { padding-block: 1.5rem 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
     @media (max-width: 620px) { .ingredient-grid { grid-template-columns: 1fr; } }
@@ -82,6 +86,7 @@
       <nav class="site-nav" aria-label="Разделы сайта">
         <a href="index.html">Все рецепты</a>
         <a href="search.html" aria-current="page">Найти по ингредиентам</a>
+        <a href="favorites.html">Избранное</a>
       </nav>
     </div>
   </header>
@@ -102,6 +107,7 @@
   <footer>Результаты поиска — идеи для готовки, а не медицинская рекомендация.</footer>
 
   <script src="recipes.js"></script>
+  <script src="favorites.js"></script>
   <script>
     const recipes = window.recipes;
     const picker = document.querySelector("#ingredient-picker");
@@ -234,12 +240,25 @@
         if (available.length) addList(card, "Хватает", available.map((item) => `${item.name}: ${inventory.get(normalize(item.name))} г из ${item.grams} г`));
         if (short.length) addList(card, "Не хватает количества", short.map((item) => `${item.name}: есть ${inventory.get(normalize(item.name))} г, нужно ${item.grams} г`));
         if (absent.length) addList(card, "Нет среди отмеченных", absent.map((item) => `${item.name}: ${item.grams} г`));
+        const actions = document.createElement("div");
+        actions.className = "result-actions";
         const recipeLink = document.createElement("a");
         recipeLink.href = `index.html#recipe-${index}`;
         recipeLink.textContent = "Открыть полный рецепт →";
-        recipeLink.style.color = "var(--green-dark)";
-        recipeLink.style.fontWeight = "750";
-        card.append(recipeLink);
+        const favoriteButton = document.createElement("button");
+        favoriteButton.type = "button";
+        const renderFavorite = () => {
+          const favorite = window.recipeFavorites.has(index);
+          favoriteButton.setAttribute("aria-pressed", String(favorite));
+          favoriteButton.textContent = favorite ? "♥ В избранном" : "♡ В избранное";
+        };
+        renderFavorite();
+        favoriteButton.addEventListener("click", () => {
+          window.recipeFavorites.toggle(index);
+          renderFavorite();
+        });
+        actions.append(recipeLink, favoriteButton);
+        card.append(actions);
         results.append(card);
       });
     }
