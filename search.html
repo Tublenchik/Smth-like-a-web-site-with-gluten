@@ -43,13 +43,21 @@
     h2 { margin-bottom: .35rem; font-size: clamp(1.8rem, 4vw, 2.4rem); }
     .hint { color: var(--muted); }
     label { display: block; margin: 1.25rem 0 .45rem; font-weight: 750; }
-    textarea { display: block; width: 100%; min-height: 105px; padding: .85rem 1rem; border: 1px solid #bdc9bc; border-radius: 12px; background: white; color: var(--ink); font: inherit; resize: vertical; }
-    textarea:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
-    .example { margin: .5rem 0 0; color: var(--muted); font-size: .88rem; }
-    .actions { display: flex; gap: .65rem; flex-wrap: wrap; margin-top: 1rem; }
-    button { padding: .7rem 1rem; border: 0; border-radius: 999px; background: var(--green); color: white; cursor: pointer; font: inherit; font-weight: 750; }
-    button:hover { background: var(--green-dark); }
-    button.secondary { border: 1px solid var(--line); background: #f5f5ee; color: var(--ink); }
+    .ingredient-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin-top: 1rem; }
+    .ingredient-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .5rem; min-height: 52px; padding: .55rem .7rem; border: 1px solid var(--line); border-radius: 11px; background: white; }
+    .ingredient-check { display: flex; align-items: center; gap: .55rem; min-width: 0; cursor: pointer; font-weight: 600; }
+    .ingredient-check input { width: 1.1rem; height: 1.1rem; accent-color: var(--green); flex: 0 0 auto; }
+    .quantity-entry { display: none; align-items: center; gap: .25rem; color: var(--muted); font-size: .82rem; }
+    .ingredient-row.is-selected .quantity-entry { display: flex; }
+    .quantity-entry input { width: 5.2rem; padding: .35rem .4rem; border: 1px solid #bdc9bc; border-radius: 7px; font: inherit; }
+    .quantity-entry input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+    .actions { display: flex; gap: .65rem; flex-wrap: wrap; align-items: center; margin-top: 1rem; }
+    .actions button { padding: .7rem 1rem; border: 0; border-radius: 999px; background: var(--green); color: white; cursor: pointer; font: inherit; font-weight: 750; }
+    .actions button:hover { background: var(--green-dark); }
+    .actions button.secondary { border: 1px solid var(--line); background: #f5f5ee; color: var(--ink); }
+    .only-complete { display: flex; align-items: center; gap: .5rem; margin-top: 1.1rem; color: var(--ink); font-weight: 650; }
+    .only-complete input { width: 1.1rem; height: 1.1rem; accent-color: var(--green); }
+    .ingredient-count { margin: .8rem 0 0; color: var(--muted); font-size: .9rem; }
     .notice { margin: 1.25rem 0 0; color: var(--muted); font-size: .9rem; }
     #results { display: grid; gap: 1rem; margin-top: 1.5rem; }
     .result-card { padding: 1.2rem; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
@@ -62,6 +70,7 @@
     .result-card li + li { margin-top: .25rem; }
     .empty { padding: 1rem; border-radius: 12px; background: #f5f5ee; color: var(--muted); }
     footer { padding-block: 1.5rem 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+    @media (max-width: 620px) { .ingredient-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -69,7 +78,7 @@
     <div class="hero-inner">
       <p class="eyebrow">Готовим из того, что есть</p>
       <h1>Найди свой рецепт</h1>
-      <p class="hero-copy">Напиши продукты через запятую. Я покажу блюда, для которых у тебя уже есть часть ингредиентов, и подскажу, чего не хватает.</p>
+      <p class="hero-copy">Отмечай продукты, указывай их вес — подборщик сравнит запас с количеством в рецептах и покажет, что можно приготовить.</p>
       <nav class="site-nav" aria-label="Разделы сайта">
         <a href="index.html">Все рецепты</a>
         <a href="search.html" aria-current="page">Найти по ингредиентам</a>
@@ -80,82 +89,75 @@
   <main>
     <section class="search-panel" aria-labelledby="search-title">
       <h2 id="search-title">Что есть на кухне?</h2>
-      <p class="hint">Поиск учитывает основные ингредиенты рецептов. В результатах будут блюда с совпадениями, начиная с тех, где совпадений больше.</p>
-      <form id="search-form">
-        <label for="ingredients">Твои ингредиенты</label>
-        <textarea id="ingredients" name="ingredients" placeholder="Например: яйца, помидоры, авокадо" autocomplete="off"></textarea>
-        <p class="example">Можно разделить продукты запятыми или написать каждый с новой строки.</p>
-        <div class="actions">
-          <button type="submit">Подобрать блюда</button>
-          <button class="secondary" id="clear-button" type="button">Очистить</button>
-        </div>
-      </form>
-      <p class="notice">Все рецепты задуманы без глютена и лактозы. Проверяй упаковки ингредиентов: состав и маркировка могут отличаться.</p>
+      <p class="hint">Отметь продукты, которые у тебя есть, и введи количество в граммах. Вес указан примерно на весь рецепт (2–4 порции).</p>
+      <div id="ingredient-picker" class="ingredient-grid" aria-label="Ингредиенты"></div>
+      <p id="ingredient-count" class="ingredient-count">Пока ничего не выбрано.</p>
+      <label class="only-complete"><input id="only-complete" type="checkbox"> Показывать только рецепты, для которых хватает отмеченных основных продуктов</label>
+      <div class="actions"><button class="secondary" id="clear-button" type="button">Сбросить выбор</button></div>
+      <p class="notice">Граммовки ориентировочные. Проверяй маркировку продуктов на глютен и молочные ингредиенты; безлактозные продукты не подходят при аллергии на молочный белок.</p>
     </section>
     <section id="results" aria-live="polite" aria-label="Подходящие рецепты"></section>
   </main>
 
   <footer>Результаты поиска — идеи для готовки, а не медицинская рекомендация.</footer>
 
+  <script src="recipes.js"></script>
   <script>
-    const recipes = [
-      { name: "Шакшука", icon: "🍅", time: "30 мин", category: "Завтрак", summary: "Яйца в пряном соусе из помидоров и сладкого перца.", searchIngredients: ["яйца", "помидоры", "сладкий перец", "лук"] },
-      { name: "Боул с киноа и авокадо", icon: "🥑", time: "25 мин", category: "Обед", summary: "Киноа с фасолью, авокадо, кукурузой и лаймовой заправкой.", searchIngredients: ["киноа", "чёрная фасоль", "кукуруза", "авокадо", "лайм"] },
-      { name: "Лосось с лимоном и зеленью", icon: "🐟", time: "25 мин", category: "Ужин", summary: "Запечённый лосось с лимоном и брокколи.", searchIngredients: ["лосось", "лимон", "брокколи"] },
-      { name: "Карри с нутом и кокосом", icon: "🥥", time: "30 мин", category: "Ужин", summary: "Кокосовое карри с нутом, помидорами, шпинатом и рисом.", searchIngredients: ["нут", "кокосовое молоко", "помидоры", "шпинат", "рис"] },
-      { name: "Омлет с овощами", icon: "🍳", time: "15 мин", category: "Завтрак", summary: "Нежный омлет с грибами, шпинатом и безлактозным сыром.", searchIngredients: ["яйца", "шампиньоны", "шпинат", "безлактозный чеддер"] },
-      { name: "Тако с фасолью и кукурузой", icon: "🌮", time: "20 мин", category: "Ужин", summary: "Фасоль, кукуруза и хрустящие овощи в кукурузных тортильях.", searchIngredients: ["чёрная фасоль", "кукуруза", "кукурузные тортильи", "лайм", "капуста", "авокадо"] },
-      { name: "Суп из красной чечевицы", icon: "🥣", time: "35 мин", category: "Обед", summary: "Сытный суп с чечевицей, морковью и специями.", searchIngredients: ["красная чечевица", "морковь", "лук", "овощной бульон", "лимон"] },
-      { name: "Запечённый картофель с начинкой", icon: "🥔", time: "55 мин", category: "Обед", summary: "Картофель с брокколи, безлактозным йогуртом и чеддером.", searchIngredients: ["картофель", "брокколи", "безлактозный йогурт", "безлактозный чеддер"] },
-      { name: "Рисовая лапша с овощами", icon: "🥢", time: "25 мин", category: "Ужин", summary: "Рисовая лапша с овощами, тамари и лаймом.", searchIngredients: ["рисовая лапша", "овощи", "тамари", "лайм"] },
-      { name: "Шоколадный торт без муки", icon: "🍫", time: "45 мин", category: "Десерт", summary: "Насыщенный шоколадный торт без муки, с эритритом.", searchIngredients: ["тёмный шоколад", "безлактозное масло", "кокосовое масло", "эритрит", "яйца", "какао"] },
-      { name: "Салат с киноа, огурцом и зеленью", icon: "🥗", time: "20 мин", category: "Салат", summary: "Свежий салат с киноа, овощами и лимонной заправкой.", searchIngredients: ["киноа", "огурец", "помидоры", "петрушка", "мята", "лимон"] },
-      { name: "Салат с тунцом и фасолью", icon: "🐟", time: "15 мин", category: "Салат", summary: "Сытный салат из тунца, белой фасоли, огурца и зелени.", searchIngredients: ["тунец", "белая фасоль", "огурец", "красный лук", "лимон", "петрушка"] },
-      { name: "Салат с авокадо и креветками", icon: "🥑", time: "20 мин", category: "Салат", summary: "Креветки, авокадо и листья салата с лаймовой заправкой.", searchIngredients: ["креветки", "авокадо", "салатные листья", "огурец", "лайм"] },
-      { name: "Ягодный чиа-десерт", icon: "🍓", time: "10 мин + охлаждение", category: "Десерт", summary: "Десерт из чиа, кокосового молока, ягод и эритрита.", searchIngredients: ["семена чиа", "кокосовое молоко", "ягоды", "эритрит", "ваниль"] },
-      { name: "Яблочные маффины с корицей", icon: "🍎", time: "35 мин", category: "Десерт", summary: "Миндальные маффины с яблоком, корицей и эритритом.", searchIngredients: ["миндальная мука", "яйца", "яблоко", "эритрит", "разрыхлитель", "корица"] }
-    ];
-
-    const form = document.querySelector("#search-form");
-    const input = document.querySelector("#ingredients");
+    const recipes = window.recipes;
+    const picker = document.querySelector("#ingredient-picker");
     const results = document.querySelector("#results");
-    const aliases = new Map([
-      ["помидор", "помидоры"], ["томаты", "помидоры"], ["томат", "помидоры"],
-      ["огурцы", "огурец"], ["яйцо", "яйца"], ["перец", "сладкий перец"],
-      ["болгарский перец", "сладкий перец"], ["авокадо", "авокадо"],
-      ["фасоль", "чёрная фасоль"], ["черная фасоль", "чёрная фасоль"],
-      ["кукурузные тортильи", "кукурузные тортильи"], ["тортильи", "кукурузные тортильи"],
-      ["лимоны", "лимон"], ["лаймы", "лайм"], ["грибы", "шампиньоны"],
-      ["шампиньон", "шампиньоны"], ["картошка", "картофель"], ["креветка", "креветки"],
-      ["салат", "салатные листья"], ["листья салата", "салатные листья"],
-      ["огурцы", "огурец"], ["луковица", "лук"], ["луковый", "лук"], ["морковка", "морковь"],
-      ["киноа", "киноа"], ["нут консервированный", "нут"], ["чечевица", "красная чечевица"],
-      ["тунец консервированный", "тунец"], ["белая фасоль консервированная", "белая фасоль"],
-      ["креветки очищенные", "креветки"], ["чиа", "семена чиа"], ["клубника", "ягоды"],
-      ["малина", "ягоды"], ["черника", "ягоды"], ["яблоко", "яблоко"], ["яблоки", "яблоко"],
-      ["миндальная", "миндальная мука"], ["какао-порошок", "какао"], ["какао порошок", "какао"],
-      ["разрыхлитель теста", "разрыхлитель"], ["зелень", "петрушка"], ["кокос", "кокосовое молоко"],
-      ["масло", "безлактозное масло"], ["сливочное масло без лактозы", "безлактозное масло"],
-      ["сладкий перец", "сладкий перец"], ["перец болгарский", "сладкий перец"],
-      ["рис", "рис"], ["рисовая лапша", "рисовая лапша"], ["тамари", "тамари"],
-      ["тофу", "тофу"], ["огурец", "огурец"], ["лимон", "лимон"], ["лайм", "лайм"],
-      ["авокадо", "авокадо"], ["шпинат", "шпинат"], ["брокколи", "брокколи"],
-      ["помидоры", "помидоры"], ["яйца", "яйца"], ["кукуруза", "кукуруза"],
-      ["сладкая кукуруза", "кукуруза"], ["эритрит", "эритрит"], ["корица", "корица"],
-      ["ваниль", "ваниль"], ["петрушка", "петрушка"], ["мята", "мята"],
-      ["капуста", "капуста"], ["овощи", "овощи"], ["лосось", "лосось"]
-      ,
-      ["сыр", "безлактозный чеддер"], ["чеддер", "безлактозный чеддер"],
-      ["йогурт", "безлактозный йогурт"], ["молоко кокосовое", "кокосовое молоко"],
-      ["шоколад", "тёмный шоколад"], ["черный шоколад", "тёмный шоколад"],
-      ["масло кокосовое", "кокосовое масло"], ["яблоки", "яблоко"],
-      ["корица молотая", "корица"], ["семя чиа", "семена чиа"]
-    ]);
+    const count = document.querySelector("#ingredient-count");
+    const onlyComplete = document.querySelector("#only-complete");
+    const normalize = (value) => value.toLocaleLowerCase("ru").replaceAll("ё", "е").trim();
+    const inventory = new Map();
+    const ingredients = new Map();
 
-    function normalize(value) {
-      const text = value.toLocaleLowerCase("ru").replaceAll("ё", "е").trim().replace(/[.!?]+$/g, "");
-      return aliases.get(text) ?? text;
-    }
+    recipes.forEach((recipe) => recipe.searchIngredients.forEach((ingredient) => {
+      const key = normalize(ingredient.name);
+      ingredients.set(key, ingredient.name);
+    }));
+
+    [...ingredients.entries()].sort((a, b) => a[1].localeCompare(b[1], "ru")).forEach(([key, name]) => {
+      const row = document.createElement("div");
+      row.className = "ingredient-row";
+      const label = document.createElement("label");
+      label.className = "ingredient-check";
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.value = key;
+      const title = document.createElement("span");
+      title.textContent = name;
+      label.append(checkbox, title);
+
+      const quantity = document.createElement("label");
+      quantity.className = "quantity-entry";
+      const amount = document.createElement("input");
+      amount.type = "number";
+      amount.min = "0";
+      amount.step = "1";
+      amount.inputMode = "decimal";
+      amount.placeholder = "г";
+      amount.setAttribute("aria-label", `Сколько граммов ингредиента «${name}» есть`);
+      quantity.append(amount, document.createTextNode("г"));
+      row.append(label, quantity);
+      picker.append(row);
+
+      checkbox.addEventListener("change", () => {
+        row.classList.toggle("is-selected", checkbox.checked);
+        if (checkbox.checked) {
+          inventory.set(key, 0);
+          amount.focus();
+        } else {
+          inventory.delete(key);
+          amount.value = "";
+        }
+        updateResults();
+      });
+      amount.addEventListener("input", () => {
+        inventory.set(key, Math.max(0, Number(amount.value) || 0));
+        updateResults();
+      });
+    });
 
     function addList(parent, title, values) {
       const heading = document.createElement("h4");
@@ -170,33 +172,49 @@
       parent.append(list);
     }
 
-    function showResults(entered) {
+    function updateResults() {
       results.replaceChildren();
-      if (!entered.size) {
+      const selected = [...inventory.entries()].filter(([, grams]) => grams > 0);
+      const selectedCount = inventory.size;
+      count.textContent = selectedCount
+        ? `Отмечено продуктов: ${selectedCount}. Укажи граммовку у каждого отмеченного продукта.`
+        : "Пока ничего не выбрано.";
+
+      if (!selected.length) {
         const message = document.createElement("p");
         message.className = "empty";
-        message.textContent = "Введи хотя бы один ингредиент — и я подберу рецепты.";
+        message.textContent = selectedCount
+          ? "Введи количество в граммах рядом с отмеченным продуктом, чтобы увидеть рецепты."
+          : "Отметь ингредиенты и введи, сколько граммов каждого у тебя есть.";
         results.append(message);
         return;
       }
 
-      const matches = recipes
-        .map((recipe) => {
-          const have = recipe.searchIngredients.filter((ingredient) => entered.has(normalize(ingredient)));
-          return { recipe, have, missing: recipe.searchIngredients.filter((ingredient) => !entered.has(normalize(ingredient))) };
-        })
-        .filter((match) => match.have.length > 0)
-        .sort((a, b) => (b.have.length / b.recipe.searchIngredients.length) - (a.have.length / a.recipe.searchIngredients.length));
+      const matches = recipes.map((recipe, index) => {
+        const available = recipe.searchIngredients.filter((item) => (inventory.get(normalize(item.name)) ?? 0) >= item.grams);
+        const short = recipe.searchIngredients.filter((item) => {
+          const grams = inventory.get(normalize(item.name)) ?? 0;
+          return grams > 0 && grams < item.grams;
+        });
+        const absent = recipe.searchIngredients.filter((item) => !inventory.has(normalize(item.name)) || inventory.get(normalize(item.name)) === 0);
+        return { recipe, index, available, short, absent, complete: available.length === recipe.searchIngredients.length };
+      })
+        .filter((match) => match.available.length > 0 || match.short.length > 0)
+        .filter((match) => !onlyComplete.checked || match.complete)
+        .sort((a, b) => Number(b.complete) - Number(a.complete) ||
+          (b.available.length / b.recipe.searchIngredients.length) - (a.available.length / a.recipe.searchIngredients.length));
 
       if (!matches.length) {
         const message = document.createElement("p");
         message.className = "empty";
-        message.textContent = "Совпадений не нашлось. Попробуй ввести основной продукт, например «яйца», «картофель» или «помидоры».";
+        message.textContent = onlyComplete.checked
+          ? "Пока не хватает продуктов для полного совпадения. Сними галочку фильтра или добавь нужные ингредиенты."
+          : "Не нашлось блюд с указанными продуктами и количеством. Попробуй отметить ещё ингредиенты.";
         results.append(message);
         return;
       }
 
-      matches.forEach(({ recipe, have, missing }) => {
+      matches.forEach(({ recipe, index, available, short, absent, complete }) => {
         const card = document.createElement("article");
         card.className = "result-card";
         const meta = document.createElement("p");
@@ -209,12 +227,15 @@
         summary.textContent = recipe.summary;
         const matchLine = document.createElement("p");
         matchLine.className = "match-line";
-        matchLine.textContent = `Есть ${have.length} из ${recipe.searchIngredients.length} основных ингредиентов`;
+        matchLine.textContent = complete
+          ? "Основных продуктов хватает на весь рецепт."
+          : `Хватает основных продуктов: ${available.length} из ${recipe.searchIngredients.length}.`;
         card.append(meta, title, summary, matchLine);
-        addList(card, "Уже есть", have);
-        if (missing.length) addList(card, "Из основных ингредиентов не хватает", missing);
+        if (available.length) addList(card, "Хватает", available.map((item) => `${item.name}: ${inventory.get(normalize(item.name))} г из ${item.grams} г`));
+        if (short.length) addList(card, "Не хватает количества", short.map((item) => `${item.name}: есть ${inventory.get(normalize(item.name))} г, нужно ${item.grams} г`));
+        if (absent.length) addList(card, "Нет среди отмеченных", absent.map((item) => `${item.name}: ${item.grams} г`));
         const recipeLink = document.createElement("a");
-        recipeLink.href = `index.html#recipe-${recipes.indexOf(recipe)}`;
+        recipeLink.href = `index.html#recipe-${index}`;
         recipeLink.textContent = "Открыть полный рецепт →";
         recipeLink.style.color = "var(--green-dark)";
         recipeLink.style.fontWeight = "750";
@@ -223,16 +244,16 @@
       });
     }
 
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const entered = new Set(input.value.split(/[,\n;]+/).map(normalize).filter(Boolean));
-      showResults(entered);
-    });
-
+    onlyComplete.addEventListener("change", updateResults);
     document.querySelector("#clear-button").addEventListener("click", () => {
-      input.value = "";
-      results.replaceChildren();
-      input.focus();
+      inventory.clear();
+      picker.querySelectorAll("input[type='checkbox']").forEach((checkbox) => {
+        checkbox.checked = false;
+        checkbox.closest(".ingredient-row").classList.remove("is-selected");
+      });
+      picker.querySelectorAll("input[type='number']").forEach((input) => { input.value = ""; });
+      onlyComplete.checked = false;
+      updateResults();
     });
   </script>
 </body>
