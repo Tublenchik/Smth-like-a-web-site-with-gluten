@@ -134,6 +134,14 @@
       box-shadow: 0 8px 25px #34452d0b;
     }
 
+    .recipe-image {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #e7efdf;
+    }
+
     .card-top { padding: 1.35rem 1.4rem .8rem; }
 
     .card-meta {
@@ -288,8 +296,10 @@
       const detailsId = `recipe-details-${index}`;
       const ingredients = recipe.ingredients.map((item) => `<li>${item}</li>`).join("");
       const steps = recipe.steps.map((step) => `<li>${step}</li>`).join("");
+      const imagePath = `assets/dishes/dish-${String(index).padStart(2, "0")}.svg`;
 
       card.innerHTML = `
+        <img class="recipe-image" src="${imagePath}" alt="Иллюстрация блюда: ${recipe.name}" width="800" height="450" loading="lazy">
         <div class="card-top">
           <div class="card-meta"><span>${recipe.category} · ${recipe.time}</span><span class="dish-icon" aria-hidden="true">${recipe.icon}</span></div>
           <h3 id="${titleId}">${recipe.name}</h3>

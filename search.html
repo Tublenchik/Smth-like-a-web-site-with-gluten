@@ -61,6 +61,7 @@
     .notice { margin: 1.25rem 0 0; color: var(--muted); font-size: .9rem; }
     #results { display: grid; gap: 1rem; margin-top: 1.5rem; }
     .result-card { padding: 1.2rem; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+    .result-image { display: block; width: 100%; max-height: 260px; margin-bottom: 1rem; border-radius: 11px; aspect-ratio: 16 / 9; object-fit: cover; background: #e7efdf; }
     .result-meta { margin-bottom: .3rem; color: var(--muted); font-size: .8rem; font-weight: 750; text-transform: uppercase; letter-spacing: .06em; }
     h3 { margin-bottom: .4rem; font-size: 1.5rem; }
     .result-summary { margin-bottom: .8rem; color: var(--muted); }
@@ -222,6 +223,13 @@
         meta.textContent = `${recipe.category} · ${recipe.time}`;
         const title = document.createElement("h3");
         title.textContent = `${recipe.icon} ${recipe.name}`;
+        const image = document.createElement("img");
+        image.className = "result-image";
+        image.src = `assets/dishes/dish-${String(index).padStart(2, "0")}.svg`;
+        image.alt = `Иллюстрация блюда: ${recipe.name}`;
+        image.width = 800;
+        image.height = 450;
+        image.loading = "lazy";
         const summary = document.createElement("p");
         summary.className = "result-summary";
         summary.textContent = recipe.summary;
@@ -230,7 +238,7 @@
         matchLine.textContent = complete
           ? "Основных продуктов хватает на весь рецепт."
           : `Хватает основных продуктов: ${available.length} из ${recipe.searchIngredients.length}.`;
-        card.append(meta, title, summary, matchLine);
+        card.append(meta, image, title, summary, matchLine);
         if (available.length) addList(card, "Хватает", available.map((item) => `${item.name}: ${inventory.get(normalize(item.name))} г из ${item.grams} г`));
         if (short.length) addList(card, "Не хватает количества", short.map((item) => `${item.name}: есть ${inventory.get(normalize(item.name))} г, нужно ${item.grams} г`));
         if (absent.length) addList(card, "Нет среди отмеченных", absent.map((item) => `${item.name}: ${item.grams} г`));
