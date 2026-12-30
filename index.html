@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Тридцать рецептов без глютена и лактозы, включая основные блюда, салаты, десерты и пиццу.">
+  <meta name="description" content="Сто рецептов без глютена и лактозы: основные блюда, салаты и десерты с эритритом.">
   <title>Вкусно без глютена и лактозы</title>
   <style>
     :root {
@@ -274,7 +274,7 @@
     <div class="hero-inner">
       <p class="eyebrow">Простая еда — радость на тарелке</p>
       <h1>Вкусно и<br>без ограничений.</h1>
-      <p class="hero-copy">Семьдесят идей для блюд без глютена и лактозы: основные блюда, салаты и простые десерты. Нажми на карточку, чтобы посмотреть рецепт.</p>
+      <p class="hero-copy">Сто идей для блюд без глютена и лактозы: основные блюда, салаты и простые десерты. Нажми на карточку, чтобы посмотреть рецепт.</p>
       <span class="hero-note"><span aria-hidden="true">🌿</span> Для тех, кто любит готовить</span>
       <nav class="site-nav" aria-label="Разделы сайта">
         <a href="index.html" aria-current="page">Все рецепты</a>
@@ -286,15 +286,24 @@
   </header>
 
   <main>
-    <section aria-labelledby="recipes-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Немного вдохновения</p>
-          <h2 id="recipes-title">70 блюд без глютена и лактозы</h2>
-          <p class="section-intro">Семьдесят рецептов примерно на 2–4 порции: основные блюда, салаты и десерты.</p>
-        </div>
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Немного вдохновения</p>
+        <h2 id="recipes-title">100 блюд без глютена и лактозы</h2>
+        <p class="section-intro">Простые и более сытные рецепты примерно на 2–4 порции.</p>
       </div>
-      <div class="recipe-grid" id="recipe-grid"></div>
+    </div>
+    <section aria-labelledby="mains-title">
+      <h2 id="mains-title">Основные блюда</h2>
+      <div class="recipe-grid" id="main-recipes"></div>
+    </section>
+    <section aria-labelledby="salads-title">
+      <h2 id="salads-title">Салаты</h2>
+      <div class="recipe-grid" id="salad-recipes"></div>
+    </section>
+    <section aria-labelledby="desserts-title">
+      <h2 id="desserts-title">Десерты</h2>
+      <div class="recipe-grid" id="dessert-recipes"></div>
     </section>
 
     <aside class="disclaimer">
@@ -309,7 +318,23 @@
   <script>
     const recipes = window.recipes;
 
-    const grid = document.querySelector("#recipe-grid");
+    const sections = [
+      {
+        key: "main",
+        grid: document.querySelector("#main-recipes"),
+        priority: ["Плов с курицей", "Куриный суп с картофелем", "Омлет с помидорами", "Рис с яйцом и овощами", "Гречка с яйцом", "Рисовая каша с курицей", "Тушёная фасоль с помидорами", "Рис с тунцом и кукурузой", "Овощной суп с рисом", "Кукурузная каша с грибами"]
+      },
+      {
+        key: "salad",
+        grid: document.querySelector("#salad-recipes"),
+        priority: ["Салат из огурца и укропа", "Помидоры с луком", "Морковь с лимонной заправкой", "Капустный салат с огурцом", "Огурец с помидорами и зеленью", "Свёкла с оливковым маслом", "Кукуруза и огурец", "Салат из листьев с огурцом", "Яблоко и морковь с изюмом", "Салат из фасоли и кукурузы"]
+      },
+      {
+        key: "dessert",
+        grid: document.querySelector("#dessert-recipes"),
+        priority: ["Банан с эритритом и какао", "Яблоко с эритритом в микроволновке", "Ягоды с эритритом", "Груша с корицей и эритритом", "Клубника с эритритом", "Финики с какао", "Чиа-пудинг с ягодами и эритритом", "Кокосовая стружка с эритритом", "Киви с эритритом", "Персик с растительным йогуртом"]
+      }
+    ];
     const fractions = { "¼": 0.25, "½": 0.5, "¾": 0.75, "⅓": 1 / 3, "⅔": 2 / 3, "⅛": 0.125, "⅜": 0.375, "⅝": 0.625, "⅞": 0.875 };
     const fractionSymbols = Object.entries(fractions).map(([symbol, value]) => ({ symbol, value }));
 
@@ -348,6 +373,9 @@
     }
 
     recipes.forEach((recipe, index) => {
+      const section = sections.find((item) =>
+        item.key === (recipe.category === "Салат" ? "salad" : recipe.category === "Десерт" ? "dessert" : "main")
+      );
       const card = document.createElement("article");
       card.className = "recipe-card";
       card.id = `recipe-${index}`;
@@ -421,7 +449,16 @@
         button.querySelector("span[aria-hidden='true']").textContent = isExpanded ? "↗" : "↙";
       });
 
-      grid.append(card);
+      section.grid.append(card);
+    });
+
+    sections.forEach(({ grid, priority }) => {
+      const cards = [...grid.children];
+      cards.sort((a, b) => {
+        const aRank = priority.indexOf(recipes[Number(a.id.replace("recipe-", ""))].name);
+        const bRank = priority.indexOf(recipes[Number(b.id.replace("recipe-", ""))].name);
+        return (aRank < 0 ? Infinity : aRank) - (bRank < 0 ? Infinity : bRank);
+      }).forEach((card) => grid.append(card));
     });
 
     if (location.hash.startsWith("#recipe-")) {
