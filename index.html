@@ -138,6 +138,25 @@
     }
 
     .section-intro { margin-bottom: 0; color: var(--muted); }
+    .search-box {
+  margin-bottom: 1.5rem;
+}
+
+.search-box input {
+  width: 100%;
+  padding: .9rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.search-box input:focus {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
 
     .recipe-grid {
       display: grid;
@@ -312,6 +331,14 @@
         <p class="section-intro">Простые и более сытные рецепты примерно на 2–4 порции.</p>
       </div>
     </div>
+      <div class="search-box">
+      <input
+        type="search"
+        id="recipe-search"
+        placeholder="Найти блюдо..."
+        aria-label="Поиск по названию блюда"
+      >
+    </div>
     <section aria-labelledby="mains-title">
       <h2 id="mains-title">Основные блюда</h2>
       <div class="recipe-grid" id="main-recipes"></div>
@@ -471,6 +498,18 @@
       section.grid.append(card);
     });
 
+    const searchInput = document.querySelector("#recipe-search");
+
+searchInput.addEventListener("input", () => {
+  const query = searchInput.value.trim().toLowerCase();
+
+  recipes.forEach((recipe, index) => {
+    const card = document.querySelector(`#recipe-${index}`);
+    const matches = recipe.name.toLowerCase().includes(query);
+
+    card.hidden = !matches;
+  });
+});
     sections.forEach(({ grid, priority }) => {
       const cards = [...grid.children];
       cards.sort((a, b) => {
