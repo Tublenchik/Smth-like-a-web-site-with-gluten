@@ -13,60 +13,65 @@
     background: #f8f7f2;
   }
 
-  .site-header {
-    background: #e7efdf;
-    padding: 35px 20px;
-  }
+    .hero {
+  padding: 3.5rem 1.25rem 3rem;
+  background: linear-gradient(135deg, #e7efdf, #f8f1df 72%);
+}
 
-  .site-header h1 {
-    max-width: 1100px;
-    margin: 0 auto 10px;
-    font-family: Georgia, serif;
-    font-size: 42px;
-    font-weight: 500;
-    color: #24342b;
-  }
+.hero-inner {
+  width: min(100% - 2rem, 1000px);
+  margin-inline: auto;
+}
 
-  .header-description {
-    max-width: 1100px;
-    margin: 0 auto 25px;
-    color: #637368;
-    line-height: 1.6;
-  }
+.hero h1 {
+  margin-bottom: .8rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -.035em;
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  line-height: 1;
+  color: #24342b;
+}
 
-  .site-nav {
-    max-width: 1100px;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
+.header-description {
+  max-width: 650px;
+  margin-bottom: 0;
+  color: #4d5d50;
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
 
-  .site-nav a {
-    display: inline-block;
-    padding: 10px 16px;
-    border: 1px solid #cbd8c6;
-    border-radius: 25px;
-    color: #244633;
-    text-decoration: none;
-    font-weight: bold;
-  }
+.site-nav {
+  display: flex;
+  gap: .65rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
 
-  .site-nav a[aria-current="page"] {
-    background: #315d42;
-    color: white;
-  }
+.site-nav a {
+  padding: .55rem .9rem;
+  border: 1px solid #cbd8c6;
+  border-radius: 999px;
+  color: #244633;
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav a[aria-current="page"] {
+  background: #315d42;
+  color: white;
+}
 
     .container {
   max-width: 1100px;
   margin: 0 auto;
   padding: 40px 20px;
 }
-
-    h1 {
-      font-size: 36px;
-      margin-bottom: 12px;
-    }
+    main h1 {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
 
     .description {
       color: #777;
@@ -125,7 +130,8 @@
 </head>
 
 <body>
-  <header class="site-header">
+  <header class="hero">
+  <div class="hero-inner">
     <h1>Рекомендуемая продукция</h1>
   <p class="header-description">
     Подборка продуктов без глютена и лактозы
@@ -137,6 +143,7 @@
     <a href="weekly-menu.html">Меню на неделю</a>
     <a href="products.html" aria-current="page">Рекомендуемая продукция</a>
   </nav>
+  </div>
 </header>
   <main class="container">
 
