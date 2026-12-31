@@ -87,16 +87,35 @@
       flex-wrap: wrap;
       margin-top: 1.5rem;
     }
+    .site-nav a,
+.site-nav button {
+  padding: .55rem .9rem;
+  border: 1px solid #cbd8c6;
+  border-radius: 999px;
+  color: var(--green-dark);
+  background: transparent;
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+    #products-section {
+  margin-top: 1.5rem;
+  padding: 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+}
 
-    .site-nav a {
-      padding: .55rem .9rem;
-      border: 1px solid #cbd8c6;
-      border-radius: 999px;
-      color: var(--green-dark);
-      font-size: .9rem;
-      font-weight: 700;
-      text-decoration: none;
-    }
+#products-section h2 {
+  font-size: 1.8rem;
+}
+
+#products-section a {
+  color: var(--green);
+  font-weight: 700;
+}
 
     .site-nav a[aria-current="page"] { background: var(--green); color: white; }
 
@@ -281,8 +300,17 @@
         <a href="search.html">Найти по ингредиентам</a>
         <a href="favorites.html">Избранное</a>
         <a href="weekly-menu.html">Меню на неделю</a>
-        <a href="products.html">Рекомендуемая продукция</a>
+       <button type="button" class="nav-button" onclick="toggleProducts()">
+  Рекомендуемая продукция
+</button>
       </nav>
+      <section id="products-section" hidden>
+  <h2>Рекомендуемая продукция</h2>
+        
+  <p><a href="https://www.ozon.ru/" target="_blank">Гречневая крупа — Ozon</a></p>
+  <p><a href="https://www.ozon.ru/" target="_blank">Рисовая мука — Ozon</a></p>
+  <p><a href="https://www.ozon.ru/" target="_blank">Макароны без глютена — Ozon</a></p>
+</section>
     </div>
   </header>
 
@@ -469,6 +497,10 @@
         target.scrollIntoView();
       }
     }
+  function toggleProducts() {
+  const section = document.getElementById("products-section");
+  section.hidden = !section.hidden;
+}
   </script>
 </body>
 </html>
