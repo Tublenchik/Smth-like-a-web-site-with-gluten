@@ -502,13 +502,25 @@
 
 searchInput.addEventListener("input", () => {
   const query = searchInput.value.trim().toLowerCase();
+  const pageSections = document.querySelectorAll("main section");
 
-  recipes.forEach((recipe, index) => {
-    const card = document.querySelector(`#recipe-${index}`);
-    const matches = recipe.name.toLowerCase().includes(query);
+pageSections.forEach(section => {
+  const cards = section.querySelectorAll(".recipe-card");
+  let visibleCards = 0;
+
+  cards.forEach(card => {
+    const matches = card.querySelector("h3").textContent
+      .toLowerCase()
+      .includes(query);
 
     card.hidden = !matches;
+
+    if (matches) visibleCards++;
   });
+
+  section.hidden = visibleCards === 0;
+});
+
 });
     sections.forEach(({ grid, priority }) => {
       const cards = [...grid.children];
