@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Сто рецептов без глютена и лактозы: основные блюда, салаты и десерты с эритритом.">
+  <title>Вкусно без глютена и лактозы</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #24342b;
+      --muted: #637368;
+      --green: #315d42;
+      --green-dark: #244633;
+      --cream: #fbf8ef;
+      --card: #fffefa;
+      --line: #e5e8dc;
+      --orange: #e29b52;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    .hero {
+      padding: 4.5rem 1.25rem 4rem;
+      background:
+        radial-gradient(ellipse at 85% 5%, #f6d8a6 0, transparent 24rem),
+        linear-gradient(135deg, #e7efdf, #f8f1df 72%);
+    }
+
+    .hero-inner, main, footer {
+      width: min(100% - 2rem, 1100px);
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 .75rem;
+      color: var(--green);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 720px;
+      margin-bottom: 1rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.7rem, 7vw, 5.5rem);
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: .98;
+    }
+
+    .hero-copy {
+      max-width: 590px;
+      margin-bottom: 1.5rem;
+      color: #4d5d50;
+      font-size: 1.1rem;
+    }
+
+    .hero-note {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .55rem .85rem;
+      border: 1px solid #cbd8c6;
+      border-radius: 999px;
+      background: #ffffffa8;
+      color: var(--green-dark);
+      font-size: .88rem;
+      font-weight: 650;
+    }
+
+    .site-nav {
+      display: flex;
+      gap: .65rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .site-nav a {
+      padding: .55rem .9rem;
+      border: 1px solid #cbd8c6;
+      border-radius: 999px;
+      color: var(--green-dark);
+      font-size: .9rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .site-nav a[aria-current="page"] { background: var(--green); color: white; }
+
+    main { padding-block: 3.5rem; }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      margin-bottom: .35rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 500;
+      letter-spacing: -.035em;
+    }
+
+    .section-intro { margin-bottom: 0; color: var(--muted); }
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .recipe-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: 0 8px 25px #34452d0b;
+    }
+
+    .card-top { padding: 1.35rem 1.4rem .8rem; }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      margin-bottom: .8rem;
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .dish-icon { font-size: 1.5rem; letter-spacing: 0; }
+
+    h3 {
+      margin-bottom: .45rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.55rem;
+      font-weight: 500;
+      letter-spacing: -.02em;
+      line-height: 1.2;
+    }
+
+    .summary { min-height: 3.2em; margin-bottom: .85rem; color: var(--muted); }
+
+    .recipe-button {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .65rem .95rem;
+      border: 0;
+      border-radius: 999px;
+      background: var(--green);
+      color: white;
+      cursor: pointer;
+      font: inherit;
+      font-size: .92rem;
+      font-weight: 700;
+      transition: background .15s ease, transform .15s ease;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: .55rem;
+      flex-wrap: wrap;
+    }
+
+    .favorite-button {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .65rem .9rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #f5f5ee;
+      color: var(--green-dark);
+      cursor: pointer;
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .favorite-button[aria-pressed="true"] { border-color: #e5a2a2; background: #fff0ed; color: #a33c35; }
+
+    .recipe-button:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .recipe-button:focus-visible, .favorite-button:focus-visible, .portion-control select:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+    .recipe-details {
+      padding: .25rem 1.4rem 1.4rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .recipe-details h4 {
+      margin: 1rem 0 .4rem;
+      color: var(--green-dark);
+      font-size: .9rem;
+    }
+
+    .portion-control { display: flex; align-items: center; gap: .55rem; margin: 1rem 0 .25rem; color: var(--green-dark); font-size: .9rem; font-weight: 700; }
+    .portion-control select { padding: .35rem .55rem; border: 1px solid var(--line); border-radius: 8px; background: white; color: var(--ink); font: inherit; }
+    .allergen-note { margin-top: 1rem; padding: .8rem .9rem; border-radius: 10px; background: #f5f5ee; color: #4e5c51; font-size: .9rem; }
+    .allergen-note p { margin: 0; }
+    .allergen-note p + p { margin-top: .45rem; }
+
+    .recipe-details ul, .recipe-details ol {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: #4e5c51;
+      font-size: .92rem;
+    }
+
+    .recipe-details li + li { margin-top: .35rem; }
+
+    .nourish-note {
+      margin: 1rem 0 0;
+      padding: .75rem .85rem;
+      border-left: 3px solid var(--orange);
+      border-radius: 0 9px 9px 0;
+      background: #fbf4e7;
+      color: #4e5c51;
+      font-size: .9rem;
+    }
+
+    .disclaimer {
+      margin-top: 2rem;
+      padding: 1rem 1.15rem;
+      border: 1px solid #e8ddc5;
+      border-radius: 14px;
+      background: #f8f1e3;
+      color: #596456;
+      font-size: .9rem;
+    }
+
+    footer {
+      padding-block: 1.5rem 2.5rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    @media (max-width: 680px) {
+      .hero { padding-block: 3.5rem 3rem; }
+      .recipe-grid { grid-template-columns: 1fr; }
+      .summary { min-height: 0; }
+      .section-heading { align-items: start; flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Простая еда — радость на тарелке</p>
+      <h1>Вкусно и<br>без ограничений.</h1>
+      <p class="hero-copy">Сто идей для блюд без глютена и лактозы: основные блюда, салаты и простые десерты. Нажми на карточку, чтобы посмотреть рецепт.</p>
+      <span class="hero-note"><span aria-hidden="true">🌿</span> Для тех, кто любит готовить</span>
+      <nav class="site-nav" aria-label="Разделы сайта">
+        <a href="index.html" aria-current="page">Все рецепты</a>
+        <a href="search.html">Найти по ингредиентам</a>
+        <a href="favorites.html">Избранное</a>
+        <a href="weekly-menu.html">Меню на неделю</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Немного вдохновения</p>
+        <h2 id="recipes-title">100 блюд без глютена и лактозы</h2>
+        <p class="section-intro">Простые и более сытные рецепты примерно на 2–4 порции.</p>
+      </div>
+    </div>
+    <section aria-labelledby="mains-title">
+      <h2 id="mains-title">Основные блюда</h2>
+      <div class="recipe-grid" id="main-recipes"></div>
+    </section>
+    <section aria-labelledby="salads-title">
+      <h2 id="salads-title">Салаты</h2>
+      <div class="recipe-grid" id="salad-recipes"></div>
+    </section>
+    <section aria-labelledby="desserts-title">
+      <h2 id="desserts-title">Десерты</h2>
+      <div class="recipe-grid" id="dessert-recipes"></div>
+    </section>
+
+    <aside class="disclaimer">
+      <strong>Важно о составе:</strong> Проверяй маркировку упакованных продуктов: в них могут быть глютен, молоко или следы этих ингредиентов. При необходимости строгой диеты избегай перекрёстного загрязнения на кухне. Безлактозные молочные продукты всё ещё содержат молочный белок и не подходят при аллергии на молоко. Эритрит может влиять на текстуру десерта и у некоторых людей вызывать дискомфорт при употреблении в большом количестве.
+    </aside>
+  </main>
+
+  <footer>Готовь с удовольствием! Информация на сайте носит общий характер и не заменяет медицинскую консультацию.</footer>
+
+  <script src="recipes.js"></script>
+  <script src="favorites.js"></script>
+  <script>
+    const recipes = window.recipes;
+
+    const sections = [
+      {
+        key: "main",
+        grid: document.querySelector("#main-recipes"),
+        priority: ["Плов с курицей", "Куриный суп с картофелем", "Омлет с помидорами", "Рис с яйцом и овощами", "Гречка с яйцом", "Рисовая каша с курицей", "Тушёная фасоль с помидорами", "Рис с тунцом и кукурузой", "Овощной суп с рисом", "Кукурузная каша с грибами"]
+      },
+      {
+        key: "salad",
+        grid: document.querySelector("#salad-recipes"),
+        priority: ["Салат из огурца и укропа", "Помидоры с луком", "Морковь с лимонной заправкой", "Капустный салат с огурцом", "Огурец с помидорами и зеленью", "Свёкла с оливковым маслом", "Кукуруза и огурец", "Салат из листьев с огурцом", "Яблоко и морковь с изюмом", "Салат из фасоли и кукурузы"]
+      },
+      {
+        key: "dessert",
+        grid: document.querySelector("#dessert-recipes"),
+        priority: ["Банан с эритритом и какао", "Яблоко с эритритом в микроволновке", "Ягоды с эритритом", "Груша с корицей и эритритом", "Клубника с эритритом", "Финики с какао", "Чиа-пудинг с ягодами и эритритом", "Кокосовая стружка с эритритом", "Киви с эритритом", "Персик с растительным йогуртом"]
+      }
+    ];
+    const fractions = { "¼": 0.25, "½": 0.5, "¾": 0.75, "⅓": 1 / 3, "⅔": 2 / 3, "⅛": 0.125, "⅜": 0.375, "⅝": 0.625, "⅞": 0.875 };
+    const fractionSymbols = Object.entries(fractions).map(([symbol, value]) => ({ symbol, value }));
+
+    function formatAmount(value) {
+      const whole = Math.floor(value);
+      const fractional = value - whole;
+      const match = fractionSymbols.find((fraction) => Math.abs(fraction.value - fractional) < 0.01);
+      if (match) return `${whole ? `${whole} ` : ""}${match.symbol}`;
+      return String(Number(value.toFixed(2))).replace(".", ",");
+    }
+
+    function scaledIngredient(text, servings) {
+      if (servings === 4) return text;
+      return text.replace(/(\d+(?:[.,]\d+)?|[¼½¾⅓⅔⅛⅜⅝⅞])/g, (amount) => {
+        const value = fractions[amount] ?? Number(amount.replace(",", "."));
+        const scaled = value * servings / 4;
+        return formatAmount(scaled);
+      });
+    }
+
+    const allergenRules = [
+      { name: "молочный белок", pattern: /безлактоз|сыр|чеддер|сливочн|йогурт|молок/i, substitute: "Используй растительную альтернативу с подходящей маркировкой. Безлактозные молочные продукты всё ещё содержат молочный белок." },
+      { name: "яйца", pattern: /яйц/i, substitute: "В выпечке можно попробовать льняное или чиа-яйцо; текстура изменится. Для омлета такой замены нет." },
+      { name: "рыба", pattern: /лосос|рыб|треск|тунец/i, substitute: "Можно заменить курицей или тофу, если они тебе подходят; вкус и блюдо изменятся." },
+      { name: "ракообразные", pattern: /кревет/i, substitute: "Можно заменить курицей или тофу, если они тебе подходят." },
+      { name: "соя", pattern: /тофу|тамари/i, substitute: "Проверь состав тамари. Тофу можно заменить курицей; соус — лимонной заправкой с солью." },
+      { name: "арахис", pattern: /арахис/i, substitute: "Можно использовать пасту из семян подсолнечника, если она тебе подходит; проверь маркировку на следы арахиса." },
+      { name: "орехи (включая миндаль)", pattern: /миндаль|орех/i, substitute: "Попробуй сертифицированную безглютеновую овсяную или подсолнечную муку, проверив переносимость." },
+      { name: "горчица", pattern: /горчиц/i, substitute: "Пропусти горчицу или замени её лимонным соком и оливковым маслом." },
+      { name: "бобовые", pattern: /чечевиц|фасол|нут|горошек/i, substitute: "В зависимости от блюда замени бобовые рисом или киноа; количество и текстура изменятся." }
+    ];
+
+    function getAllergens(recipe) {
+      const contents = `${recipe.name} ${recipe.ingredients.join(" ")}`.replace(/кокосов[а-яё]*\s+молок[а-яё]*/gi, "");
+      return allergenRules.filter((rule) => rule.pattern.test(contents));
+    }
+
+    recipes.forEach((recipe, index) => {
+      const section = sections.find((item) =>
+        item.key === (recipe.category === "Салат" ? "salad" : recipe.category === "Десерт" ? "dessert" : "main")
+      );
+      const card = document.createElement("article");
+      card.className = "recipe-card";
+      card.id = `recipe-${index}`;
+
+      const titleId = `recipe-title-${index}`;
+      const detailsId = `recipe-details-${index}`;
+      const allergens = getAllergens(recipe);
+      const steps = recipe.steps.map((step) => `<li>${step}</li>`).join("");
+      card.innerHTML = `
+        <div class="card-top">
+          <div class="card-meta"><span>${recipe.category} · ${recipe.time}</span><span class="dish-icon" aria-hidden="true">${recipe.icon}</span></div>
+          <h3 id="${titleId}">${recipe.name}</h3>
+          <p class="summary">${recipe.summary}</p>
+          <div class="card-actions">
+            <button class="recipe-button" type="button" aria-expanded="false" aria-controls="${detailsId}">
+              <span>Открыть рецепт</span><span aria-hidden="true">↗</span>
+            </button>
+            <button class="favorite-button" type="button" aria-pressed="false"></button>
+          </div>
+        </div>
+        <div class="recipe-details" id="${detailsId}" aria-labelledby="${titleId}" hidden>
+          <p class="nourish-note"><strong>Чем это блюдо хорошо:</strong> ${recipe.nourishing}</p>
+          <div class="portion-control">
+            <label for="servings-${index}">Количество порций:</label>
+            <select id="servings-${index}" aria-label="Количество порций для рецепта «${recipe.name}»">
+              <option value="2">2</option><option value="4" selected>4</option><option value="6">6</option><option value="8">8</option>
+            </select>
+          </div>
+          <h4>Ингредиенты</h4>
+          <ul class="recipe-ingredients"></ul>
+          <h4>Приготовление</h4>
+          <ol>${steps}</ol>
+          <div class="allergen-note">
+            <p><strong>Возможные аллергены по составу:</strong> ${allergens.length ? allergens.map((item) => item.name).join(", ") : "по названиям ингредиентов не обнаружены"}.</p>
+            <p><strong>Идеи замен:</strong> ${allergens.length ? allergens.map((item) => item.substitute).join(" ") : "Проверяй маркировку продуктов и возможные следы аллергенов."}</p>
+            <p>Это ориентировочный список, не медицинская гарантия. Проверяй упаковки и избегай перекрёстного загрязнения.</p>
+          </div>
+        </div>
+      `;
+
+      const button = card.querySelector(".recipe-button");
+      const favoriteButton = card.querySelector(".favorite-button");
+      const details = card.querySelector(".recipe-details");
+      const servings = card.querySelector("select");
+      const ingredientList = card.querySelector(".recipe-ingredients");
+      function renderIngredients() {
+        ingredientList.replaceChildren();
+        recipe.ingredients.forEach((ingredient) => {
+          const item = document.createElement("li");
+          item.textContent = scaledIngredient(ingredient, Number(servings.value));
+          ingredientList.append(item);
+        });
+      }
+      function renderFavoriteButton() {
+        const isFavorite = window.recipeFavorites.has(index);
+        favoriteButton.setAttribute("aria-pressed", String(isFavorite));
+        favoriteButton.textContent = isFavorite ? "♥ В избранном" : "♡ В избранное";
+      }
+      renderIngredients();
+      renderFavoriteButton();
+      servings.addEventListener("change", renderIngredients);
+      favoriteButton.addEventListener("click", () => {
+        window.recipeFavorites.toggle(index);
+        renderFavoriteButton();
+      });
+      button.addEventListener("click", () => {
+        const isExpanded = button.getAttribute("aria-expanded") === "true";
+        button.setAttribute("aria-expanded", String(!isExpanded));
+        details.hidden = isExpanded;
+        button.querySelector("span").textContent = isExpanded ? "Открыть рецепт" : "Скрыть рецепт";
+        button.querySelector("span[aria-hidden='true']").textContent = isExpanded ? "↗" : "↙";
+      });
+
+      section.grid.append(card);
+    });
+
+    sections.forEach(({ grid, priority }) => {
+      const cards = [...grid.children];
+      cards.sort((a, b) => {
+        const aRank = priority.indexOf(recipes[Number(a.id.replace("recipe-", ""))].name);
+        const bRank = priority.indexOf(recipes[Number(b.id.replace("recipe-", ""))].name);
+        return (aRank < 0 ? Infinity : aRank) - (bRank < 0 ? Infinity : bRank);
+      }).forEach((card) => grid.append(card));
+    });
+
+    if (location.hash.startsWith("#recipe-")) {
+      const target = document.querySelector(location.hash);
+      if (target) {
+        const button = target.querySelector(".recipe-button");
+        button.click();
+        target.scrollIntoView();
+      }
+    }
+  </script>
+</body>
+</html>
