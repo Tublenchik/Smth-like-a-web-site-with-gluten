@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Рекомендуемая продукция</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f7f2;
+      color: #333;
+      margin: 0;
+      padding: 30px 20px;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+
+    .description {
+      color: #777;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .product {
+      background: white;
+      padding: 20px;
+      margin-bottom: 14px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .product h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .product a {
+      color: #47785b;
+      text-decoration: none;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .product a:hover {
+      text-decoration: underline;
+    }
+
+    .back {
+      display: inline-block;
+      margin-bottom: 25px;
+      color: #47785b;
+      text-decoration: none;
+    }
+
+    @media (max-width: 500px) {
+      .product {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <a class="back" href="index.html">← На главную</a>
+
+    <h1>Рекомендуемая продукция</h1>
+
+    <p class="description">
+      Подборка продуктов без глютена и лактозы,
+      которые я рекомендую.
+    </p>
+
+    <section class="product">
+      <h3>Гречневая крупа</h3>
+      <a href="https://www.ozon.ru/" target="_blank">Посмотреть на Ozon ↗</a>
+    </section>
+
+    <section class="product">
+      <h3>Рисовая мука</h3>
+      <a href="https://www.ozon.ru/" target="_blank">Посмотреть на Ozon ↗</a>
+    </section>
+
+    <section class="product">
+      <h3>Макароны без глютена</h3>
+      <a href="https://www.ozon.ru/" target="_blank">Посмотреть на Ozon ↗</a>
+    </section>
+
+  </main>
+</body>
+</html>
