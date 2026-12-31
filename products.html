@@ -6,18 +6,62 @@
   <title>Рекомендуемая продукция</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f8f7f2;
-      color: #333;
-      margin: 0;
-      padding: 30px 20px;
-    }
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #333;
+    background: #f8f7f2;
+  }
+
+  .site-header {
+    background: #e7efdf;
+    padding: 35px 20px;
+  }
+
+  .site-header h1 {
+    max-width: 1100px;
+    margin: 0 auto 10px;
+    font-family: Georgia, serif;
+    font-size: 42px;
+    font-weight: 500;
+    color: #24342b;
+  }
+
+  .header-description {
+    max-width: 1100px;
+    margin: 0 auto 25px;
+    color: #637368;
+    line-height: 1.6;
+  }
+
+  .site-nav {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .site-nav a {
+    display: inline-block;
+    padding: 10px 16px;
+    border: 1px solid #cbd8c6;
+    border-radius: 25px;
+    color: #244633;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .site-nav a[aria-current="page"] {
+    background: #315d42;
+    color: white;
+  }
 
     .container {
-      max-width: 850px;
-      margin: 0 auto;
-    }
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
 
     h1 {
       font-size: 36px;
@@ -29,17 +73,24 @@
       line-height: 1.6;
       margin-bottom: 30px;
     }
-
     .product {
-      background: white;
-      padding: 20px;
-      margin-bottom: 14px;
-      border-radius: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-    }
+  background: #fffefa;
+  padding: 24px;
+  margin-bottom: 16px;
+  border: 1px solid #e5e8dc;
+  border-radius: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 5px 18px rgba(36, 52, 43, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 24px rgba(36, 52, 43, 0.09);
+}
 
     .product h3 {
       margin: 0;
@@ -74,11 +125,20 @@
 </head>
 
 <body>
-  <main class="container">
-
-    <a class="back" href="index.html">← На главную</a>
-
+  <header class="site-header">
     <h1>Рекомендуемая продукция</h1>
+  <p class="header-description">
+    Подборка продуктов без глютена и лактозы
+  </p>
+  <nav class="site-nav" aria-label="Разделы сайта">
+    <a href="index.html">Все рецепты</a>
+    <a href="search.html">Найти по ингредиентам</a>
+    <a href="favorites.html">Избранное</a>
+    <a href="weekly-menu.html">Меню на неделю</a>
+    <a href="products.html" aria-current="page">Рекомендуемая продукция</a>
+  </nav>
+</header>
+  <main class="container">
 
     <p class="description">
       Подборка продуктов без глютена и лактозы,
